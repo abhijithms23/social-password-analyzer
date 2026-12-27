@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Anonymous Dashboard{% endblock %}
+{% block content %}
+<div class="wrap py-10">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-3xl font-bold sm:text-4xl">Anonymous <span class="gradient-text">dashboard</span></h1>
+      <p class="mt-1 text-slate-400">Aggregated counts only. Nothing identifies a person.</p>
+    </div>
+    <button id="refresh" type="button" class="btn-ghost"><i data-lucide="refresh-cw" class="h-4 w-4"></i> Refresh</button>
+  </div>
+  {% if not analytics_enabled %}<p class="mt-4 text-amber-300">New statistics are currently switched off.</p>{% endif %}
+  <div id="loading" class="flex justify-center py-20"><div class="spinner" role="status" aria-label="Loading statistics"></div></div>
+  <div id="empty" class="glass mt-6 py-14 text-center" hidden>
+    <span class="icon-tile"><i data-lucide="bar-chart-3" class="h-5 w-5"></i></span>
+    <h2 class="mt-4 text-lg font-semibold">No analyses yet</h2>
+    <p class="mt-1 text-slate-400">Charts appear after the first check is counted.</p>
+    <a href="{% url 'analyzer' %}" class="btn-primary mt-5">Check Password Strength</a>
+  </div>
+  <div id="content" class="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2" hidden>
+    <section class="glass lg:col-span-2"><p class="text-sm text-slate-400">Total analyses performed</p><p id="total" class="gradient-text text-5xl font-extrabold"></p></section>
+    <section class="glass"><h2 class="mb-4 font-semibold">Platform selection</h2><div id="platforms" class="space-y-3"></div></section>
+    <section class="glass"><h2 class="mb-4 font-semibold">Strength categories</h2><div id="strengths" class="space-y-3"></div></section>
+    <section class="glass lg:col-span-2"><h2 class="font-semibold">Daily activity (last 14 days)</h2>
+      <p id="readout" class="mb-3 mt-1 text-sm text-slate-400" aria-live="polite">Select a bar for details.</p>
+      <div id="daily" class="flex h-44 items-end gap-1 sm:gap-2"></div>
+      <div class="mt-2 flex justify-between text-xs text-slate-500"><span id="first-day"></span><span id="last-day"></span></div>
+    </section>
+    <section class="glass lg:col-span-2"><h2 class="mb-4 font-semibold">Most common weaknesses</h2><div id="weaknesses" class="space-y-3"></div></section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}

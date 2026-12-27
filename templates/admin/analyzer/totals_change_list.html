@@ -1,0 +1,5 @@
+{% extends "admin/change_list.html" %}
+{% block result_list %}
+  <p><strong>Total analyses in this view: {{ total }}</strong></p>
+  {{ block.super }}
+{% endblock %}

@@ -1,0 +1,51 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Social Password Security Analyzer{% endblock %}</title>
+  <meta name="description" content="Independent educational password strength checker. Analysis happens in your browser.">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="min-h-screen overflow-x-hidden">
+  <div class="blob blob-a" aria-hidden="true"></div>
+  <div class="blob blob-b" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-navy-950/80 backdrop-blur-xl">
+    <nav class="wrap flex flex-wrap items-center justify-between py-3" aria-label="Main">
+      <a href="{% url 'index' %}" class="flex items-center gap-2 font-bold text-white">
+        <i data-lucide="shield-check" class="h-6 w-6 text-sky-400"></i>
+        <span>Social Password <span class="gradient-text">Analyzer</span></span>
+      </a>
+      <button id="nav-toggle" type="button" class="nav-link md:hidden" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle menu">
+        <i data-lucide="menu" class="h-6 w-6"></i>
+      </button>
+      <div id="nav-menu" class="hidden w-full flex-col gap-1 pt-3 md:flex md:w-auto md:flex-row md:pt-0">
+        <a class="nav-link" href="{% url 'index' %}#how">How it works</a>
+        <a class="nav-link" href="{% url 'index' %}#privacy">Privacy</a>
+        <a class="nav-link" href="{% url 'analyzer' %}">Analyzer</a>
+        <a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a>
+      </div>
+    </nav>
+  </header>
+
+  {% if announcement %}<div class="border-b border-sky-400/30 bg-sky-500/10 py-2 text-center text-sm text-sky-100"><div class="wrap">{{ announcement }}</div></div>{% endif %}
+  <noscript><div class="wrap py-4 text-amber-300">JavaScript is required: passwords are analysed in your browser.</div></noscript>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="mt-20 border-t border-white/10 py-8 text-sm text-slate-400">
+    <div class="wrap space-y-2">
+      <p class="font-semibold text-white">Social Password Security Analyzer</p>
+      <p>An independent educational tool. It is not affiliated with, endorsed by, or connected to Meta, Facebook, Instagram or TikTok. Product names belong to their owners.</p>
+      <p>We never ask for usernames and never receive your password.</p>
+    </div>
+  </footer>
+
+  <div id="toast" role="alert" class="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-md rounded-xl border border-rose-400/40 bg-rose-950 px-4 py-3 text-sm text-rose-100" hidden></div>
+
+  <script src="{% static 'js/vendor/lucide.min.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap py-16 text-center sm:py-24">
+  <p class="mx-auto mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm">
+    <i data-lucide="lock" class="h-4 w-4 text-emerald-400"></i> Analysed on your device
+  </p>
+  <h1 class="mx-auto max-w-3xl text-4xl font-extrabold leading-tight sm:text-6xl">How strong is your <span class="gradient-text">social password?</span></h1>
+  <p class="mx-auto mt-5 max-w-2xl text-lg text-slate-400">Test a password you plan to use for Instagram, TikTok or Facebook, learn what makes it guessable, and get clear steps to improve it.</p>
+  <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+    <a class="btn-primary" href="{% url 'analyzer' %}">Check Password Strength <i data-lucide="arrow-right" class="h-5 w-5"></i></a>
+    <a class="btn-ghost" href="#how">How it works</a>
+  </div>
+</section>
+
+<section class="wrap" aria-labelledby="platforms-title">
+  <h2 id="platforms-title" class="mb-5 text-2xl font-bold">Choose a platform</h2>
+  <div class="grid gap-4 md:grid-cols-3">
+    {% for p in platforms %}
+    <a href="{% url 'analyzer' %}?platform={{ p.slug }}" class="glass group block transition hover:-translate-y-1 hover:border-sky-400/50">
+      <span class="icon-tile"><i data-lucide="{% if p.slug == 'instagram' %}camera{% elif p.slug == 'tiktok' %}music-2{% else %}users{% endif %}" class="h-5 w-5"></i></span>
+      <h3 class="mt-4 text-lg font-semibold">{{ p.name }}</h3>
+      <p class="mt-1 text-sm text-slate-400">Check a password you intend to use for {{ p.name }}.</p>
+      <p class="mt-4 text-sm font-semibold text-sky-300">Start check &rarr;</p>
+    </a>
+    {% empty %}
+    <p class="glass md:col-span-3">No platforms are available right now.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="how" class="wrap scroll-mt-24 pt-20">
+  <h2 class="mb-5 text-2xl font-bold">How it works</h2>
+  <ol class="grid gap-4 md:grid-cols-3">
+    <li class="glass"><span class="icon-tile"><i data-lucide="mouse-pointer-click" class="h-5 w-5"></i></span><h3 class="mt-4 font-semibold">1. Pick a platform</h3><p class="mt-1 text-sm text-slate-400">It only tailors the advice. No account or username is needed.</p></li>
+    <li class="glass"><span class="icon-tile"><i data-lucide="keyboard" class="h-5 w-5"></i></span><h3 class="mt-4 font-semibold">2. Type a password</h3><p class="mt-1 text-sm text-slate-400">The zxcvbn library estimates how many guesses it would take, live in your browser.</p></li>
+    <li class="glass"><span class="icon-tile"><i data-lucide="list-checks" class="h-5 w-5"></i></span><h3 class="mt-4 font-semibold">3. Improve it</h3><p class="mt-1 text-sm text-slate-400">See the weak patterns and what to change.</p></li>
+  </ol>
+</section>
+
+<section id="privacy" class="wrap scroll-mt-24 pt-20">
+  <div class="glass">
+    <h2 class="flex items-center gap-3 text-2xl font-bold"><i data-lucide="shield" class="h-6 w-6 text-emerald-400"></i> Security and privacy</h2>
+    <ul class="mt-4 space-y-2 text-slate-400">
+      <li>Your password is analysed locally and never uploaded or stored.</li>
+      <li>Nothing about it is saved in cookies or browser storage.</li>
+      <li>If you allow statistics, we count only the platform, strength category, weakness types and date.</li>
+      <li>For extra safety, test a similar password rather than one you already use.</li>
+      <li>A strength estimate is not a guarantee: a strong password can still be leaked or phished.</li>
+    </ul>
+  </div>
+</section>
+{% endblock %}

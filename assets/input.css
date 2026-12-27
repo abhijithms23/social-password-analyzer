@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-navy-950 text-slate-300 antialiased; font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  h1, h2, h3 { @apply text-white tracking-tight; }
+  [hidden] { display: none !important; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-sky-400; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .glass { @apply rounded-2xl border border-white/10 bg-white/5 p-5 shadow-xl shadow-black/20 backdrop-blur-xl sm:p-6; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold transition; }
+  .btn-primary { @apply btn bg-gradient-to-r from-violet-600 to-blue-500 text-white hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40; }
+  .btn-ghost { @apply btn border border-white/15 text-white hover:bg-white/10; }
+  .nav-link { @apply rounded-lg px-3 py-2 text-sm text-slate-300 transition hover:bg-white/10 hover:text-white; }
+  .gradient-text { @apply bg-gradient-to-r from-violet-400 to-sky-400 bg-clip-text text-transparent; }
+  .icon-tile { @apply inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600/40 to-blue-500/40 text-sky-200; }
+  .platform-option span { @apply flex cursor-pointer flex-col items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-2 py-3 text-sm font-medium transition hover:bg-white/10; }
+  .platform-option input:checked + span { @apply border-sky-400 bg-gradient-to-br from-violet-600/40 to-blue-500/30 text-white; }
+  .platform-option input:focus-visible + span { @apply outline outline-2 outline-sky-400; }
+  .segment { @apply h-2 flex-1 rounded-full bg-white/10 transition-colors duration-300; }
+  .spinner { @apply h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-sky-400; }
+}
+
+.blob { position: fixed; z-index: -1; width: 38rem; height: 38rem; border-radius: 9999px; filter: blur(110px); opacity: .22; animation: drift 18s ease-in-out infinite alternate; pointer-events: none; }
+.blob-a { top: -14rem; left: -12rem; background: #7c3aed; }
+.blob-b { bottom: -16rem; right: -12rem; background: #2563eb; animation-delay: -9s; }
+@keyframes drift { to { transform: translate(5rem, 3rem) scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

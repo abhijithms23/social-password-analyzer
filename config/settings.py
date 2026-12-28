@@ -116,7 +116,7 @@ SECURE_HSTS_SECONDS = 31536000 if USE_HTTPS else 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = USE_HTTPS
 SECURE_HSTS_PRELOAD = USE_HTTPS
 # Only enable behind a reverse proxy that sets this header itself.
-if env_bool("TRUST_PROXY_HEADER", False):
+if env_bool("TRUST_PROXY_HEADER", False) or render_host:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"

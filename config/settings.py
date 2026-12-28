@@ -109,7 +109,9 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # Security
 USE_HTTPS = env_bool("USE_HTTPS", False)
-SECURE_SSL_REDIRECT = USE_HTTPS
+# Render terminates TLS at its edge proxy and forwards HTTP to Waitress
+# (which strips X-Forwarded-Proto unless --trusted-proxy is configured).
+SECURE_SSL_REDIRECT = USE_HTTPS and not render_host
 SESSION_COOKIE_SECURE = USE_HTTPS
 CSRF_COOKIE_SECURE = USE_HTTPS
 SECURE_HSTS_SECONDS = 31536000 if USE_HTTPS else 0

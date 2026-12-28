@@ -7,6 +7,7 @@ class AnalyzerConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self):
-        from .roles import create_roles
+        from .roles import create_roles, ensure_superuser
 
         post_migrate.connect(create_roles, sender=self)
+        post_migrate.connect(ensure_superuser, sender=self)
